@@ -717,6 +717,10 @@ button:focus-visible {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.product-grid.is-placeholder {
+  grid-template-columns: minmax(0, 24rem);
+}
+
 .product-card {
   min-width: 0;
 }
@@ -739,7 +743,7 @@ button:focus-visible {
   inset: .8rem;
   pointer-events: none;
   position: absolute;
-  z-index: 3;
+  z-index: 5;
 }
 
 .product-media::after {
@@ -759,14 +763,27 @@ button:focus-visible {
 .product-media[data-art="6"] { --art-x: 74%; --art-y: 55%; }
 
 .product-media img {
+  box-sizing: border-box;
+  filter: drop-shadow(0 .8rem .8rem rgba(22, 14, 17, .16));
   height: 100%;
   inset: 0;
-  object-fit: cover;
+  object-fit: contain;
   opacity: 0;
+  padding: clamp(.45rem, 1.6vw, 1.25rem);
   position: absolute;
   transition: opacity .25s ease;
   width: 100%;
   z-index: 4;
+}
+
+.product-media.has-image {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, .8), transparent 48%),
+    linear-gradient(145deg, #eee6d8, #d8cdbb);
+}
+
+.product-media.has-image::after {
+  opacity: .12;
 }
 
 .product-media.has-image img {
@@ -815,6 +832,22 @@ button:focus-visible {
   padding: .35rem .5rem;
   position: relative;
   text-transform: uppercase;
+}
+
+.product-card.is-placeholder .product-info {
+  min-height: 4.5rem;
+}
+
+.product-card.is-placeholder .product-price {
+  color: var(--wine);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.product-card.is-placeholder .product-placeholder__slot {
+  border-color: rgba(240, 231, 214, .5);
+  color: var(--brass-light);
 }
 
 .product-info {

@@ -12,14 +12,91 @@ const instagramPostUrls = [
   // "https://www.instagram.com/p/POST_ID/"
 ];
 
-function item(folder, id, name, price) {
+function catalogItem(id, name, price) {
   return {
-    id: `${folder}:${id}`,
+    id: `catalog:${id}`,
     name,
     price,
-    image: `assets/products/${folder}/${id}.webp`
+    image: `assets/products/catalog/${id}.png`
   };
 }
+
+function placeholderItem(id, name) {
+  return {
+    id: `placeholder:${id}`,
+    name,
+    price: "Coming soon",
+    image: "",
+    placeholder: true
+  };
+}
+
+// The same catalog item can appear in a collection and in its product-type
+// room without duplicating either artwork or wishlist entries.
+const catalog = {
+  pumpkinvilleHoodiePurple: catalogItem("pumpkinville-hoodie-purple", "Pumpkinville Hoodie — Purple Colorway", "$49.99"),
+  pumpkinvilleHoodieOg: catalogItem("pumpkinville-hoodie-og", "Pumpkinville Hoodie — OG Colorway", "$49.99"),
+  pumpkinvilleHoodieMonochrome: catalogItem("pumpkinville-hoodie-monochrome", "Pumpkinville Hoodie — Monochrome", "$49.99"),
+  collegiateWitchTee: catalogItem("collegiate-witch-tee-lime", "Collegiate Witch Tee — Lime/Black", "$19.99 – $24.99"),
+  baalmartTee: catalogItem("baalmart-tee", "Baalmart Tee", "$33.33"),
+  baalmartHat: catalogItem("baalmart-embroidered-hat", "Baalmart Embroidered Hat", "$33.33"),
+  collegiatePumpkinHoodieOrangeBlack: catalogItem("collegiate-pumpkin-hoodie-orange-black", "Collegiate Pumpkin Hoodie — Orange/Black", "$49.99"),
+  collegiatePumpkinHoodieBlackOrange: catalogItem("collegiate-pumpkin-hoodie-black-orange", "Collegiate Pumpkin Hoodie — Black/Orange", "$49.99"),
+  collegiatePumpkinHoodieBlackWhite: catalogItem("collegiate-pumpkin-hoodie-black-white", "Collegiate Pumpkin Hoodie — Black/White", "$49.99"),
+  collegiatePumpkinTeeOrangeBlack: catalogItem("collegiate-pumpkin-tee-orange-black", "Collegiate Pumpkin Tee — Orange/Black", "$34.99 – $39.99"),
+  collegiatePumpkinTeeBlackOrange: catalogItem("collegiate-pumpkin-tee-black-orange", "Collegiate Pumpkin Tee — Black/Orange", "$34.99 – $39.99"),
+  collegiatePumpkinTeeBlackWhite: catalogItem("collegiate-pumpkin-tee-black-white", "Collegiate Pumpkin Tee — Black/White", "$34.99 – $39.99"),
+  insertSoulsTeeOg: catalogItem("insert-souls-tee-og", "Insert Souls Tee — OG Colorway", "$34.99 – $39.99"),
+  pirateFlagTee: catalogItem("pirate-flag-tee", "Pirate Flag Tee — Black/Crystal", "$29.99 – $34.99"),
+  pumpkinvilleTeeOg: catalogItem("pumpkinville-tee-og", "Pumpkinville Tee — OG Colorway", "$34.99 – $39.99"),
+  pumpkinvilleTeeMonochrome: catalogItem("pumpkinville-tee-monochrome", "Pumpkinville Tee — Monochrome", "$34.99 – $39.99"),
+  phoenixTeeOrangeBlack: catalogItem("phoenix-tee-orange-black", "The Phoenix Tee — Orange/Black", "$24.99 – $29.99"),
+  phoenixTeeBlackWhite: catalogItem("phoenix-tee-black-white", "The Phoenix Tee — Black/White", "$24.99 – $29.99")
+};
+
+const halloweenProducts = [
+  catalog.pumpkinvilleHoodiePurple,
+  catalog.pumpkinvilleHoodieOg,
+  catalog.pumpkinvilleHoodieMonochrome,
+  catalog.collegiateWitchTee,
+  catalog.baalmartTee,
+  catalog.baalmartHat,
+  catalog.collegiatePumpkinHoodieOrangeBlack,
+  catalog.collegiatePumpkinHoodieBlackOrange,
+  catalog.collegiatePumpkinHoodieBlackWhite,
+  catalog.collegiatePumpkinTeeOrangeBlack,
+  catalog.collegiatePumpkinTeeBlackOrange,
+  catalog.collegiatePumpkinTeeBlackWhite,
+  catalog.insertSoulsTeeOg,
+  catalog.pirateFlagTee,
+  catalog.pumpkinvilleTeeOg,
+  catalog.pumpkinvilleTeeMonochrome,
+  catalog.phoenixTeeOrangeBlack,
+  catalog.phoenixTeeBlackWhite
+];
+
+const shirtProducts = [
+  catalog.collegiateWitchTee,
+  catalog.baalmartTee,
+  catalog.collegiatePumpkinTeeOrangeBlack,
+  catalog.collegiatePumpkinTeeBlackOrange,
+  catalog.collegiatePumpkinTeeBlackWhite,
+  catalog.insertSoulsTeeOg,
+  catalog.pirateFlagTee,
+  catalog.pumpkinvilleTeeOg,
+  catalog.pumpkinvilleTeeMonochrome,
+  catalog.phoenixTeeOrangeBlack,
+  catalog.phoenixTeeBlackWhite
+];
+
+const hoodieProducts = [
+  catalog.pumpkinvilleHoodiePurple,
+  catalog.pumpkinvilleHoodieOg,
+  catalog.pumpkinvilleHoodieMonochrome,
+  catalog.collegiatePumpkinHoodieOrangeBlack,
+  catalog.collegiatePumpkinHoodieBlackOrange,
+  catalog.collegiatePumpkinHoodieBlackWhite
+];
 
 // Clockwise collection map. Decimal positions place every door halfway
 // between two hour numbers, leaving the numerals unobstructed.
@@ -45,12 +122,7 @@ const destinations = [
     glyph: "✺",
     color: "#dd7640",
     glow: "rgba(221, 118, 64, .58)",
-    products: [
-      item("hotel-halloween", "pumpkinville-hoodie", "Pumpkinville Hoodie", "$49.99"),
-      item("hotel-halloween", "collegiate-witch-tee", "Collegiate Witch Tee", "$19.99 – $24.99"),
-      item("hotel-halloween", "nod-god-hoodie", "Nod God Hoodie", "$39.99"),
-      item("hotel-halloween", "pumpkinville-tee", "Pumpkinville Tee", "$34.99 – $39.99")
-    ]
+    products: halloweenProducts
   },
   {
     id: "shirts",
@@ -63,12 +135,7 @@ const destinations = [
     glyph: "T",
     color: "#ba555c",
     glow: "rgba(186, 85, 92, .55)",
-    products: [
-      item("shirts", "hotel-clock-tee", "Hotel Clock Tee", "$34.99"),
-      item("shirts", "chatgptee-black", "ChatGPTEE — Black", "$39.99"),
-      item("shirts", "pirate-flag-tee", "Pirate Flag Tee", "$29.99 – $34.99"),
-      item("shirts", "phoenix-tee", "The Phoenix Tee", "$24.99 – $29.99")
-    ]
+    products: shirtProducts
   },
   {
     id: "pants",
@@ -81,12 +148,7 @@ const destinations = [
     glyph: "Ⅱ",
     color: "#7a586c",
     glow: "rgba(122, 88, 108, .55)",
-    products: [
-      item("pants", "lobby-cargo", "Lobby Cargo Pant", "$59.99"),
-      item("pants", "night-clerk-sweatpant", "Night Clerk Sweatpant", "$49.99"),
-      item("pants", "room-service-denim", "Room Service Denim", "$64.99"),
-      item("pants", "checkout-trouser", "Checkout Trouser", "$59.99")
-    ]
+    products: [placeholderItem("pants", "Pants arriving soon")]
   },
   {
     id: "hoodies",
@@ -99,12 +161,7 @@ const destinations = [
     glyph: "H",
     color: "#d15758",
     glow: "rgba(209, 87, 88, .58)",
-    products: [
-      item("hoodies", "pumpkinville-purple", "Pumpkinville Hoodie — Purple", "$49.99"),
-      item("hoodies", "nod-god-orange", "Nod God Hoodie — Orange/Black", "$39.99"),
-      item("hoodies", "chatgpt-black-white", "ChatGPT Hoodie — Black/White", "$49.99"),
-      item("hoodies", "collegiate-8-baal", "Collegiate 8-Baal Hoodie", "$49.99")
-    ]
+    products: hoodieProducts
   },
   {
     id: "shorts",
@@ -117,12 +174,7 @@ const destinations = [
     glyph: "S",
     color: "#ae784d",
     glow: "rgba(174, 120, 77, .55)",
-    products: [
-      item("shorts", "pool-deck-short", "Pool Deck Short", "$39.99"),
-      item("shorts", "late-checkout-short", "Late Checkout Short", "$39.99"),
-      item("shorts", "room-412-short", "Room 412 Short", "$44.99"),
-      item("shorts", "night-swim-short", "Night Swim Short", "$39.99")
-    ]
+    products: [placeholderItem("shorts", "Shorts arriving soon")]
   },
   {
     id: "hats",
@@ -135,12 +187,7 @@ const destinations = [
     glyph: "⌒",
     color: "#847043",
     glow: "rgba(132, 112, 67, .55)",
-    products: [
-      item("hats", "baalmart-hat", "Baalmart Embroidered Hat", "$33.33"),
-      item("hats", "room-key-cap", "Room Key Cap", "$33.33"),
-      item("hats", "no-vacancy-hat", "No Vacancy Hat", "$33.33"),
-      item("hats", "night-clerk-cap", "Night Clerk Cap", "$33.33")
-    ]
+    products: [catalog.baalmartHat]
   },
   {
     id: "accessories",
@@ -153,12 +200,7 @@ const destinations = [
     glyph: "+",
     color: "#8e6ca1",
     glow: "rgba(142, 108, 161, .56)",
-    products: [
-      item("accessories", "metal-logo-chain", "Metal Logo Chain", "$39.99"),
-      item("accessories", "master-key", "Master Key", "$33.33"),
-      item("accessories", "night-desk-bag", "Night Desk Bag", "$44.44"),
-      item("accessories", "room-tag", "Hotel Room Tag", "$19.99")
-    ]
+    products: [placeholderItem("accessories", "Accessories arriving soon")]
   },
   {
     id: "new-drops",
@@ -171,12 +213,7 @@ const destinations = [
     glyph: "✦",
     color: "#d15758",
     glow: "rgba(209, 87, 88, .58)",
-    products: [
-      item("new-drops", "4-am-hoodie", "4:00 AM Hoodie", "$49.99"),
-      item("new-drops", "no-vacancy-tee", "No Vacancy Tee", "$34.99"),
-      item("new-drops", "wake-up-hat", "Wake Up Hat", "$33.33"),
-      item("new-drops", "late-checkout-tee", "Late Checkout Tee", "$29.99")
-    ]
+    products: [placeholderItem("new-drops", "New drops checking in soon")]
   },
   {
     id: "black-market",
@@ -189,40 +226,30 @@ const destinations = [
     glyph: "⌁",
     color: "#9169a4",
     glow: "rgba(145, 105, 164, .58)",
-    products: [
-      item("black-market", "unlisted-room-tee", "Unlisted Room Tee", "$39.99"),
-      item("black-market", "master-key-chain", "Master Key Chain", "$33.33"),
-      item("black-market", "lost-souls-hoodie", "Lost Souls Hoodie", "$49.99"),
-      item("black-market", "do-not-disturb-bag", "Do Not Disturb Bag", "$44.44")
-    ]
+    products: [placeholderItem("black-market", "Black Market objects coming soon")]
+  },
+  {
+    id: "misc",
+    position: 10.5,
+    time: "10:30",
+    label: "Misc",
+    type: "store",
+    room: "Room 10:30 / Lost & Found",
+    description: "Everything that never belonged to a single department.",
+    glyph: "?",
+    color: "#88998c",
+    glow: "rgba(136, 153, 140, .55)",
+    products: [placeholderItem("misc", "Miscellaneous objects coming soon")]
   },
   {
     id: "archive",
-    position: 10.5,
-    time: "10:30",
+    position: 11.5,
+    time: "11:30",
     label: "Instagram Archive",
     type: "archive",
     glyph: "◫",
     color: "#5b93a8",
     glow: "rgba(91, 147, 168, .58)"
-  },
-  {
-    id: "misc",
-    position: 11.5,
-    time: "11:30",
-    label: "Misc",
-    type: "store",
-    room: "Room 11:30 / Lost & Found",
-    description: "Everything that never belonged to a single department.",
-    glyph: "?",
-    color: "#88998c",
-    glow: "rgba(136, 153, 140, .55)",
-    products: [
-      item("misc", "hotel-sticker-pack", "Hotel Sticker Pack", "$12.00"),
-      item("misc", "guest-ledger-zine", "Guest Ledger Zine", "$18.00"),
-      item("misc", "lobby-poster", "Lobby Poster", "$24.00"),
-      item("misc", "mystery-room", "Mystery Room Package", "$33.33")
-    ]
   }
 ];
 
@@ -392,6 +419,7 @@ function toggleWishlist(button, product, destination) {
 function productCard(product, destination, index) {
   const card = document.createElement("article");
   card.className = "product-card";
+  card.classList.toggle("is-placeholder", Boolean(product.placeholder));
 
   const media = document.createElement("div");
   media.className = "product-media";
@@ -401,21 +429,26 @@ function productCard(product, destination, index) {
   const placeholder = document.createElement("span");
   placeholder.className = "product-placeholder";
   placeholder.setAttribute("role", "img");
-  placeholder.setAttribute("aria-label", `Artwork placeholder for ${product.name}`);
+  placeholder.setAttribute(
+    "aria-label",
+    product.placeholder ? `Coming soon: ${product.name}` : `Artwork placeholder for ${product.name}`
+  );
   placeholder.innerHTML = `
     <span class="product-placeholder__number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
     <span class="product-placeholder__mark" aria-hidden="true">HC</span>
-    <span class="product-placeholder__slot">Artwork slot</span>
+    <span class="product-placeholder__slot">${product.placeholder ? "Coming soon" : "Artwork slot"}</span>
   `;
   media.append(placeholder);
 
-  const image = document.createElement("img");
-  image.alt = product.name;
-  image.loading = "lazy";
-  image.addEventListener("load", () => media.classList.add("has-image"));
-  image.addEventListener("error", () => image.remove());
-  image.src = product.image;
-  media.append(image);
+  if (product.image) {
+    const image = document.createElement("img");
+    image.alt = product.name;
+    image.loading = "lazy";
+    image.addEventListener("load", () => media.classList.add("has-image"));
+    image.addEventListener("error", () => image.remove());
+    image.src = product.image;
+    media.append(image);
+  }
 
   const info = document.createElement("div");
   info.className = "product-info";
@@ -428,13 +461,17 @@ function productCard(product, destination, index) {
   price.className = "product-price";
   price.textContent = product.price;
 
-  const wishlistButton = document.createElement("button");
-  wishlistButton.className = "wishlist-button";
-  wishlistButton.type = "button";
-  updateWishlistButton(wishlistButton, product);
-  wishlistButton.addEventListener("click", () => toggleWishlist(wishlistButton, product, destination));
+  info.append(name, price);
 
-  info.append(name, price, wishlistButton);
+  if (!product.placeholder) {
+    const wishlistButton = document.createElement("button");
+    wishlistButton.className = "wishlist-button";
+    wishlistButton.type = "button";
+    updateWishlistButton(wishlistButton, product);
+    wishlistButton.addEventListener("click", () => toggleWishlist(wishlistButton, product, destination));
+    info.append(wishlistButton);
+  }
+
   card.append(media, info);
   return card;
 }
@@ -448,6 +485,10 @@ function renderDepartment(destination) {
   destination.products.forEach((product, index) => {
     fragment.append(productCard(product, destination, index));
   });
+  productGrid.classList.toggle(
+    "is-placeholder",
+    destination.products.every((product) => product.placeholder)
+  );
   productGrid.replaceChildren(fragment);
   productGrid.setAttribute("aria-label", `${destination.label} products`);
   storefront.scrollTop = 0;
