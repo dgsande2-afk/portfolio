@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0e7d6">
+  <title>Hotel Clock — Project Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="notes-body">
+  <header class="notes-header">
+    <a href="../index.html">← Back to the clock</a>
+    <a href="../../index.html">Portfolio ↗</a>
+  </header>
+
+  <main class="notes-main">
+    <p class="notes-kicker">Final project / Process documentation</p>
+    <h1>Hotel Clock:<br><em>After Hours</em></h1>
+
+    <section class="notes-section">
+      <h2>Concept</h2>
+      <div>
+        <h3>A storefront navigated through time.</h3>
+        <p>Hotel Clock reimagines a fashion storefront as a single interactive clock. The gold hand follows the visitor’s attention, while a second hand displays the real hour in Arizona. Four illuminated times open hidden departments instead of using a conventional menu.</p>
+        <p>The intended experience is immediate and slightly mysterious: visitors understand the clock before they read anything, then discover that selected hours behave like doors.</p>
+      </div>
+    </section>
+
+    <section class="notes-section">
+      <h2>Revision</h2>
+      <div>
+        <h3>Removing everything that competed with the clock.</h3>
+        <p>The first prototype included a large introduction, a destination index, a long case study, and small editorial popups. Although those elements explained the idea, they made the project feel like documentation before it felt like an experience.</p>
+        <p>I revised the main page into one screen. The clock now occupies almost the entire composition, the Arizona-time hand makes it functional, and each destination opens a large merchandise grid with product artwork, names, and prices.</p>
+      </div>
+    </section>
+
+    <section class="notes-section">
+      <h2>Interaction</h2>
+      <div>
+        <h3>Two hands, two jobs.</h3>
+        <ul>
+          <li>The shorter red hand displays the current hour in the <code>America/Phoenix</code> timezone.</li>
+          <li>The longer gold hand follows the pointer and helps visitors aim toward a destination.</li>
+          <li>12 opens Featured, 4 opens New Drops, 7 opens Black Market, and 10 opens Archive.</li>
+          <li>The store overlay works with mouse, touch, keyboard, and Escape.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="notes-section">
+      <h2>Reflection</h2>
+      <div>
+        <h3>Simplicity made the concept clearer.</h3>
+        <p>The strongest revision was treating the clock as the whole interface rather than one section of a longer page. The live hour hand gives the object a reason to exist, while the cursor hand makes it responsive and playful.</p>
+        <p>The current limitation is the product artwork: code-based placeholders establish the final layout, but original Photoshop images will give each department its identity. Future development could connect product cards to individual item pages without changing the clock navigation.</p>
+      </div>
+    </section>
+
+    <section class="notes-section">
+      <h2>AI &amp; assets</h2>
+      <div>
+        <h3>Creative direction and technical assistance.</h3>
+        <p>I developed the concept, chose the reference storefront, directed the revisions, selected the interactions, and will create the final product graphics in Photoshop. I used OpenAI Codex to help implement the responsive clock, Arizona-time calculation, accessible storefront overlay, and testing workflow.</p>
+        <p>The visual storefront rhythm was informed by the public <a href="https://www.hotelclock.us/" target="_blank" rel="noreferrer">Hotel Clock website</a>, but this educational mockup does not copy its product graphics and is not affiliated with or endorsed by Hotel Clock. Bricolage Grotesque and DM Sans are provided through Google Fonts under the SIL Open Font License.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
