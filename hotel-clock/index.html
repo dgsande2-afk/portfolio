@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120d10">
+  <meta name="description" content="Hotel Clock — an interactive clock storefront by Duncan Sanders.">
+  <title>Hotel Clock | Duncan Sanders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.remove("no-js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#clock">Skip to the clock</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Hotel Clock home">
+      <span>HOTEL</span><span>CLOCK</span>
+    </a>
+    <p class="edition">AFTER-HOURS STORE / PHOENIX</p>
+    <a class="portfolio-link" href="../index.html">Portfolio <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="clock-page" id="main">
+    <h1 class="screen-reader-only">Hotel Clock interactive storefront</h1>
+
+    <div class="clock-stage" id="clock-stage">
+      <p class="clock-caption clock-caption--top" aria-hidden="true">SELECT AN ILLUMINATED HOUR</p>
+      <p class="clock-caption clock-caption--side" aria-hidden="true">STORE DIRECTORY / ARIZONA TIME</p>
+
+      <div class="clock" id="clock" role="group" aria-label="Interactive storefront clock">
+        <div class="clock-face" aria-hidden="true">
+          <span class="face-ring face-ring--outer"></span>
+          <span class="face-ring face-ring--inner"></span>
+          <span class="face-axis face-axis--horizontal"></span>
+          <span class="face-axis face-axis--vertical"></span>
+          <span class="face-mark">H.C.</span>
+        </div>
+
+        <div class="hour-markers" id="hour-markers" aria-hidden="true"></div>
+        <div class="hotspots" id="hotspots"></div>
+
+        <div class="time-hour-rotator" id="time-hour-rotator" aria-hidden="true">
+          <span class="time-hour-hand"></span>
+        </div>
+        <div class="selector-hand-rotator" id="selector-hand-rotator" aria-hidden="true">
+          <span class="selector-hand"></span>
+          <span class="selector-shadow"></span>
+        </div>
+        <span class="center-cap" aria-hidden="true"><i></i></span>
+
+        <p class="arizona-time" id="arizona-time">
+          <span>ARIZONA TIME</span>
+          <strong id="arizona-time-value">--:-- -- MST</strong>
+        </p>
+      </div>
+
+      <p class="clock-instruction">
+        <span class="instruction-dot" aria-hidden="true"></span>
+        Move the gold hand · choose a glowing hour
+      </p>
+      <p class="screen-reader-only" id="clock-status" aria-live="polite"></p>
+    </div>
+
+    <div class="hand-key" aria-label="Clock hand key">
+      <p><span class="key-line key-line--red" aria-hidden="true"></span>Live Arizona hour</p>
+      <p><span class="key-line key-line--gold" aria-hidden="true"></span>Your pointer</p>
+    </div>
+
+    <a class="notes-link" href="notes/index.html">Final project documentation</a>
+
+    <noscript>
+      <div class="noscript-message">
+        <p>JavaScript is required for the interactive clock.</p>
+        <a href="notes/index.html">Read the project notes</a>
+      </div>
+    </noscript>
+  </main>
+
+  <dialog class="store-dialog" id="store-dialog" aria-labelledby="store-title">
+    <div class="storefront">
+      <header class="store-header">
+        <a class="store-wordmark" href="index.html" aria-label="Return to the Hotel Clock"><span>HOTEL</span> CLOCK</a>
+        <a class="store-account-link" href="account/index.html">Check-In / Wishlist</a>
+        <button class="store-close" id="store-close" type="button" aria-label="Close store">
+          Close <span aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <div class="store-content">
+        <header class="store-intro">
+          <div>
+            <p class="store-room" id="store-room">ROOM 04 / ARRIVALS</p>
+            <h2 id="store-title">New Drops</h2>
+          </div>
+          <p id="store-description">The newest objects to check in.</p>
+        </header>
+
+        <section class="product-grid" id="product-grid" aria-label="Products"></section>
+      </div>
+
+      <footer class="store-footer">
+        <p>Interactive concept storefront · Original product artwork</p>
+        <p>Hotel Clock / Phoenix, Arizona</p>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="archive-dialog" id="archive-dialog" aria-labelledby="archive-title">
+    <div class="archive-shell">
+      <header class="archive-header">
+        <a class="store-wordmark" href="index.html" aria-label="Return to the Hotel Clock"><span>HOTEL</span> CLOCK</a>
+        <p>@hotelclock.us / Archive Feed</p>
+        <button class="store-close" id="archive-close" type="button" aria-label="Close archive">
+          Close <span aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <div class="archive-content">
+        <header class="archive-intro">
+          <p>Room 11:30 / Past Guests</p>
+          <h2 id="archive-title">Instagram Archive</h2>
+          <a href="https://www.instagram.com/hotelclock.us/" target="_blank" rel="noreferrer">View @hotelclock.us on Instagram ↗</a>
+        </header>
+        <section class="instagram-feed" id="instagram-feed" aria-label="Hotel Clock Instagram archive"></section>
+        <p class="archive-setup" id="archive-setup">The feed layout is ready. Add public Instagram post links in <code>js/app.js</code> to display official embeds here.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

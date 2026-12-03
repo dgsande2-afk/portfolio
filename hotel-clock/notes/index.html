@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0e7d6">
+  <meta name="description" content="Final project documentation for Hotel Clock: After Hours, an interactive clock-based fashion storefront.">
+  <title>Hotel Clock: After Hours — Final Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="notes-body">
+  <header class="notes-header">
+    <a href="../index.html">← Launch the clock</a>
+    <a href="../../index.html">Portfolio ↗</a>
+  </header>
+
+  <main class="notes-main">
+    <section class="notes-hero" aria-labelledby="project-title">
+      <p class="notes-kicker">Final project / AI for Interdisciplinary Design / 2026</p>
+      <h1 id="project-title">Hotel Clock:<br><em>After Hours</em></h1>
+      <p class="notes-deck">An interactive fashion storefront that turns a working Arizona clock into a navigable after-hours hotel. Visitors move through twelve collection doors, browse original merchandise mockups, and discover a retail experience organized through time instead of a conventional menu.</p>
+      <div class="notes-actions">
+        <a class="notes-button notes-button--primary" href="../index.html">Launch the interactive storefront ↗</a>
+        <a class="notes-button" href="#process">View selected process</a>
+      </div>
+      <ul class="notes-meta" aria-label="Project details">
+        <li><span>Format</span>Playable web experience</li>
+        <li><span>Role</span>Concept, art direction &amp; product artwork</li>
+        <li><span>Tools</span>Photoshop, HTML, CSS, JavaScript &amp; Codex</li>
+      </ul>
+    </section>
+
+    <section class="notes-section" id="concept">
+      <h2>Concept</h2>
+      <div class="notes-copy">
+        <h3>A storefront navigated through time.</h3>
+        <p>Hotel Clock: After Hours develops my existing Hotel Clock fashion identity into a digital object that is both useful and exploratory. The gold hand follows the visitor’s pointer, while the shorter red hand displays the real hour in Arizona. Twelve small doors sit at the half-hour positions and open collections without covering the clock’s numerals.</p>
+        <p>The intended experience is immediate, atmospheric, and slightly mysterious. Visitors first recognize a familiar clock, then discover that time positions behave like entrances to different hotel rooms and store departments.</p>
+        <p>The dark lobby palette, warm metallic details, oversized editorial typography, and restrained controls were chosen to make the site feel like entering an after-hours hotel rather than browsing a conventional online shop.</p>
+      </div>
+    </section>
+
+    <section class="notes-section" id="finished-work">
+      <h2>Finished work</h2>
+      <div class="notes-copy">
+        <h3>The clock is the interface.</h3>
+        <p>The final project is a responsive, playable storefront rather than a static mockup. The clock fills the screen, responds to pointer and keyboard input, reports Arizona time, and opens full merchandise rooms with product names, prices, and wishlist controls.</p>
+        <figure class="process-figure process-figure--featured">
+          <img src="../assets/process/02-final-clock.png" alt="Final Hotel Clock interface with twelve collection doors arranged between the hour numbers" loading="lazy">
+          <figcaption><span>Final interface</span>The refined clock-first page with twelve half-hour destinations and the live Arizona-time hand.</figcaption>
+        </figure>
+        <p><a class="notes-inline-link" href="../index.html">Open and interact with the finished project ↗</a></p>
+      </div>
+    </section>
+
+    <section class="notes-section" id="process">
+      <h2>Process</h2>
+      <div class="notes-copy">
+        <h3>From an explained concept to a direct experience.</h3>
+        <p>The first prototype placed a large editorial introduction beside the clock and offered only four destinations. It explained the idea clearly, but the text, directory, and clock competed for attention. The central design question became: <em>What would happen if the clock were not one part of the website, but the entire interface?</em></p>
+        <p class="notes-disclosure">The development notes below are concise paraphrases of the real working conversations. They preserve the actual requests and decisions, but are organized for clarity rather than presented as a verbatim transcript.</p>
+
+        <div class="decision-list" aria-label="Selected design decisions">
+          <article class="decision-card">
+            <p>Direction 01</p>
+            <h4>Make the clock the main component.</h4>
+            <p>I removed the long introduction and destination index, enlarged the dial, and let the surrounding page become quiet enough for the central object to lead.</p>
+          </article>
+          <article class="decision-card">
+            <p>Direction 02</p>
+            <h4>Make the object functional.</h4>
+            <p>A shorter red hand was added to reflect the current hour in the <code>America/Phoenix</code> timezone, while the longer gold hand remained an exploratory pointer.</p>
+          </article>
+          <article class="decision-card">
+            <p>Direction 03</p>
+            <h4>Preserve the numerals.</h4>
+            <p>The collection doors moved from the hour positions to the half-hour marks. This made room for twelve destinations while keeping every clock number legible.</p>
+          </article>
+          <article class="decision-card">
+            <p>Direction 04</p>
+            <h4>Present products like a real store.</h4>
+            <p>Small editorial popups became large responsive storefront overlays with prominent artwork, names, prices, and local wishlist controls.</p>
+          </article>
+          <article class="decision-card">
+            <p>Direction 05</p>
+            <h4>Keep static-site features honest.</h4>
+            <p>Check-In became a local prototype without passwords or payment data. The Instagram room links to the live account and explains what would require a protected service.</p>
+          </article>
+          <article class="decision-card">
+            <p>Direction 06</p>
+            <h4>Use real art or an intentional placeholder.</h4>
+            <p>Eighteen Photoshop product mockups replaced the early coded art. Departments without finished inventory now show a clear coming-soon state instead of invented products.</p>
+          </article>
+        </div>
+
+        <div class="process-grid">
+          <figure class="process-figure">
+            <img src="../assets/process/01-early-interface.png" alt="Early Hotel Clock prototype with a large editorial introduction, four destinations, and the clock positioned to the right" loading="lazy">
+            <figcaption><span>Earlier prototype</span>The clock shared attention with a large introduction and a four-item directory.</figcaption>
+          </figure>
+          <figure class="process-figure">
+            <img src="../assets/process/02-final-clock.png" alt="Final Hotel Clock prototype centered on a large clock with twelve collection doors" loading="lazy">
+            <figcaption><span>Final revision</span>The introduction was removed, the clock was centered, and twelve destinations moved between the numerals.</figcaption>
+          </figure>
+        </div>
+
+        <div class="comparison-wrap" role="region" aria-label="Earlier and final version comparison" tabindex="0">
+          <table class="comparison-table">
+            <thead>
+              <tr><th>Area</th><th>Earlier version</th><th>Final version</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>Structure</th><td>Editorial introduction plus interface</td><td>Clock-first, single-screen experience</td></tr>
+              <tr><th>Time</th><td>Decorative clock behavior</td><td>Live Arizona hour plus pointer hand</td></tr>
+              <tr><th>Navigation</th><td>Four destinations on hour marks</td><td>Twelve doors at half-hour positions</td></tr>
+              <tr><th>Products</th><td>Small popups and coded placeholders</td><td>Large storefronts with 18 original mockups</td></tr>
+              <tr><th>Unfinished areas</th><td>Invented sample inventory</td><td>Clearly labeled coming-soon states</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes-section" id="interaction">
+      <h2>Interaction</h2>
+      <div class="notes-copy">
+        <h3>Two hands, twelve rooms, one system.</h3>
+        <ul>
+          <li>The shorter red hand displays the current hour in the <code>America/Phoenix</code> timezone.</li>
+          <li>The longer gold hand follows the pointer and helps visitors aim toward a destination.</li>
+          <li>Twelve half-hour doors open Check-In, Hotel Halloween, garment categories, New Drops, Black Market, Instagram Archive, and Misc.</li>
+          <li>Check-In opens a local account-and-wishlist prototype without collecting passwords or payment information.</li>
+          <li>Archive can display selected official Instagram embeds; a protected API or widget is required for an automatically updating profile feed.</li>
+          <li>The store overlay works with mouse, touch, keyboard, and Escape.</li>
+        </ul>
+        <figure class="process-figure process-figure--featured">
+          <img src="../assets/process/03-final-storefront.png" alt="Hotel Halloween storefront displaying large original hoodie and shirt mockups with product names and prices" loading="lazy">
+          <figcaption><span>Merchandise system</span>The supplied artwork is stored in one shared catalog and reused across the Halloween, Shirts, Hoodies, and Hats views.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="notes-section" id="reflection">
+      <h2>Reflection</h2>
+      <div class="notes-copy">
+        <h3>Simplicity made the concept clearer.</h3>
+        <p>The strongest outcome came from removing material rather than adding more. The early version tried to explain the concept before allowing visitors to experience it. Once the clock became the primary interface, the purpose of the project became much clearer.</p>
+        <p>The live Arizona hand gives the object a practical reason to exist, while the pointer hand makes it playful and responsive. Moving collection doors between the numerals solved the crowding problem without sacrificing the identity of a real clock. Creating the product artwork also changed the storefront from a technical prototype into something that feels connected to the Hotel Clock brand.</p>
+        <p>The current result is a polished front-end prototype, not a complete commerce platform. Secure customer accounts, real order tracking, checkout, discount management, and an automatically updating Instagram feed would require protected external services. Future development could add original products to the remaining departments and connect the shared catalog to a real inventory system.</p>
+      </div>
+    </section>
+
+    <section class="notes-section" id="credits">
+      <h2>AI &amp; assets</h2>
+      <div class="notes-copy">
+        <h3>My decisions, assisted implementation.</h3>
+        <dl class="credit-list">
+          <div>
+            <dt>My creative work</dt>
+            <dd>I developed the concept, chose the clock-first direction, defined the collection structure and interactions, directed every major revision, selected the product names and prices, and created and supplied the eighteen merchandise mockups in Adobe Photoshop.</dd>
+          </div>
+          <div>
+            <dt>OpenAI Codex</dt>
+            <dd>I used Codex as a coding and development assistant. It helped translate my direction into HTML, CSS, and JavaScript; implement the responsive clock and Arizona-time calculation; build the storefront, wishlist, and Check-In prototype; organize the shared catalog; troubleshoot layouts; test accessibility and responsiveness; and help structure this documentation. I reviewed the results and made the final creative decisions.</dd>
+          </div>
+          <div>
+            <dt>Existing brand material</dt>
+            <dd>The project builds on my existing Hotel Clock identity, merchandise, website, and <a href="https://www.instagram.com/hotelclock.us/" target="_blank" rel="noreferrer">@hotelclock.us Instagram archive</a>. The final interface uses the product artwork supplied for this redesign.</dd>
+          </div>
+          <div>
+            <dt>External assets</dt>
+            <dd><a href="https://fonts.google.com/specimen/Bricolage+Grotesque" target="_blank" rel="noreferrer">Bricolage Grotesque</a> and <a href="https://fonts.google.com/specimen/DM+Sans" target="_blank" rel="noreferrer">DM Sans</a> are delivered through Google Fonts under the SIL Open Font License. No stock photography or third-party interface library was used.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="notes-section" id="accessibility">
+      <h2>Access &amp; publication</h2>
+      <div class="notes-copy">
+        <h3>Designed for a public portfolio.</h3>
+        <p>The project is built from static files for GitHub Pages and requires no login or permission request. It includes keyboard-operable destinations and dialogs, visible focus states, responsive layouts, descriptive alternative text, reduced-motion support, and an honest no-JavaScript message.</p>
+        <p>No customer passwords, payment information, or private Instagram credentials are collected or stored. After each publication update, the portfolio homepage and Final Project link should be tested in a signed-out private browser window to confirm that the clock, artwork, documentation, and return links all load publicly.</p>
+        <div class="publication-callout">
+          <p>Final submission route</p>
+          <strong>Portfolio homepage → Final Project: Hotel Clock → Interactive work and documentation</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
